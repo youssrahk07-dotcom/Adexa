@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "adexa fixed.zip"
+      - "Adexa fixed.zip"
       - ".github/workflows/android-apk.yml"
 
 jobs:
@@ -21,7 +21,7 @@ jobs:
 
       - name: Extract uploaded project
         working-directory: .
-        run: unzip -q "adexa fixed.zip" -d build-src
+        run: unzip -q "Adexa fixed.zip" -d build-src
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

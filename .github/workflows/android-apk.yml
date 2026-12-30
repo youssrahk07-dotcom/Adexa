@@ -88,4 +88,3 @@ jobs:
           path: build-src/ChatApp-main/chatapp/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
-          

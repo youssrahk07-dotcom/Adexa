@@ -43,7 +43,7 @@ jobs:
       - name: Install app dependencies
         run: |
           npm ci
-          npm install expo-updates@~29.0.0 expo-video@~3.0.11 expo-document-picker@~14.0.7 expo-sharing@~14.0.7 --no-audit --no-fund
+          npm install expo-updates@~29.0.0 expo-video@~3.0.11 expo-document-picker@~14.0.7 expo-sharing@~14.0.7 expo-notifications@~0.32.0 --no-audit --no-fund
 
       - name: Publish over-the-air update
         env:
@@ -79,9 +79,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon --max-workers=2 \
-            -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
-            assembleRelease
+          ./gradlew assembleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -90,3 +88,4 @@ jobs:
           path: build-src/ChatApp-main/chatapp/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
+          

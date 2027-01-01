@@ -75,6 +75,19 @@ jobs:
           EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
         run: npx expo prebuild --platform android --non-interactive
 
+      - name: Configure Gradle memory
+        run: |
+          sed -i '/^org\.gradle\.jvmargs=/d; /^org\.gradle\.workers\.max=/d; /^org\.gradle\.parallel=/d; /^org\.gradle\.caching=/d' android/gradle.properties
+          cat >> android/gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8
+          org.gradle.workers.max=2
+          org.gradle.parallel=false
+          org.gradle.caching=true
+          EOF
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Build release APK
         run: |
           cd android
